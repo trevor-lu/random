@@ -1,0 +1,46 @@
+strategy_name: "test_strategy"
+start_date: "2023-01-01"
+end_date: "2023-12-01"
+vol_lookback: 50
+timezone: 'UTC'
+start_time: '01:00:00'
+end_time: '23:00:00'
+
+instrument:
+- name: "BTC"
+  symbol: "BTCUSDT"
+  exchange: "BINANCE"
+  instrtype: "SPOT"
+  asset_type: "OUTRIGHT"
+  cost_in_bp: 10
+  trading_time:
+    start_time: "09:00:00"
+    start_timezone: "Asia/Shanghai"
+    end_time: "18:00:00"
+    end_timezone: "Asia/Shanghai"
+  feed_time:
+    start_time: "09:00:00"
+    start_timezone: "Asia/Shanghai"
+    end_time: "18:00:00"
+    end_timezone: "Asia/Shanghai"
+  max_position: 9000
+  max_order_size: 100
+
+- name: "ETH"
+  instrtype: "SPOT"
+  symbol: "ETHUSDT"
+  exchange: "BINANCE"
+  asset_type: "OUTRIGHT"
+  cost_in_bp: 10
+  trading_time:
+    start_time: "09:00:00"
+    start_timezone: "Asia/Shanghai"
+    end_time: "18:00:00"
+    end_timezone: "Asia/Shanghai"
+  feed_time:
+    start_time: "09:00:00"
+    start_timezone: "Asia/Shanghai"
+    end_time: "18:00:00"
+    end_timezone: "Asia/Shanghai"
+  max_position: 18000
+  max_order_size: 100
