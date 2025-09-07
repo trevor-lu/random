@@ -17,7 +17,6 @@ def macrossover(ts, fast=10, slow=30, vol_lookback=None):
     vol = diff.ewm(span=vol_lookback, min_periods=1).std()
     return diff / vol
 
-
 def macrossover_t(ts, fast, slow, vol_lookback=None):
     """
     fast: float is the span in seconds of the fast moving average
@@ -95,4 +94,38 @@ def ewma_core(x, t, span, overnight, burnin_t, burnin_s, is_cumulative):
             n_set_to_nan += 1
     return res_adj
 
+def buffer(ts, threshold):
+    bufferized = buffer_core(ts.values, threshold)
+    return pd.Series(bufferized, index=ts.index)
+
+@jit(nopython=True)
+def buffer_core(x, threshold):
+    """
+    x: a numpy array
+    threshold: float of buffer size
+    """
+    x_actual = np.empty(x.size)
+
+    first_index_valid = 0
+    for i in range(x.size):
+        if np.isnan(x[i]):
+            x_actual[i] = np.nan
+            first_index_valid = first_index_valid + 1
+        else:
+            break
+    if first_index_valid == x.size:
+        return x
+    x_actual[first_index_valid] = x[first_index_valid]
+    last_index_not_nan = first_index_valid
+    for i in range(last_index_not_nan+1, x.size):
+        if not np.isnan(x[i]):
+            mismatch = x[i] - x_actual[last_index_not_nan]
+            if np.abs(mismatch) <= threshold:
+                x_actual[i] = x_actual[last_index_not_nan]
+            else:
+                x_actual[i] = x[i] - np.sign(mismatch) * threshold
+            last_index_not_nan = i
+        else:
+            x_actual[i] = np.nan
+    return x_actual
     
